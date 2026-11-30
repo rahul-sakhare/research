@@ -80,9 +80,10 @@ The site uses a custom Python-based static site generator:
     - Added an unboxed, minimalist format filter bar below the timeline track.
     - Purged all temporary placeholder images from `assets/img/gallery/` and reset `gallery-data.js` to a clean template schema, ready for Rahul to populate with actual conference and podium session photographs with metadata.
     - Added an authentic archival empty state explaining the chronicle is in preparation.
-11. **Visual Chronicle Stacked Album Cards & 112th Purdue Road School Photos (Nov 2026):**
-    - Optimized and added the 3 March 18, 2026 Purdue Road School presentation photographs (`2026_03_18_Road_School_Presentation_CV*.JPG`) on topic *"Real World Uses of Connected Vehicle Data"* with Taylor Ruble (INDOT), Christopher Gartner (Purdue), Dr. Rahul Sakhare (Purdue), and Matt Sagstetter (INDOT).
-    - Implemented line-stacked album cards (`photos: [...]`) where multi-photo events render one cover photo on top with layered card edges peeking below and expand into a full Lightbox gallery with Prev/Next arrows, touch swipe, keyboard navigation, and thumbnail strip.
+11. **Visual Chronicle Photography-First Showcase & 112th Purdue Road School Session 131 (Nov 2026):**
+    - Optimized and added the 3 March 18, 2026 112th Purdue Road School Session 131 photographs (`2026_03_18_Road_School_Presentation_CV*.JPG`) on *"Real World Uses of Connected Vehicle Data"* (STEW 214 CD, 9:00–9:50 AM; speakers Taylor Ruble, Christopher Gartner, Rahul Sakhare, Matt Sagstetter; moderated by George McCue), and updated Session 131 in `pubs-data.js` (`Ruble, T.` & Purdue e-Pubs archive link).
+    - Redesigned the front layout from dense 3-column boxed cards to an expansive photography-first unboxed showcase (up to 740px single-event hero width / 2-column showcase grid) with line-stacked photo edges beneath the image frame and a crisp 3-line caption strip (`date · conference · location`, concise topic title, and clean speaker names).
+    - Clicking opens the Lightbox modal with Prev/Next arrows, touch swipe, keyboard navigation, 3-photo thumbnail strip, per-photo descriptions, full Session 131 abstract, and Purdue e-Pubs Archive link.
     - Fixed timeline CSS custom properties to match `:root` theme variables (`--bg-page`, `--accent-gold`, `--accent-gold-bg`) and removed internal developer file paths from public empty states.
 
 ---

@@ -623,9 +623,12 @@ document.addEventListener('click', (e) => {
       const initialCards = isFilteredView ? itemsInYear : (highlights.length ? highlights : itemsInYear.slice(0, 4));
       const extraCards = isFilteredView ? [] : (highlights.length ? moreItems : itemsInYear.slice(4));
 
+      const isSingleItemGrid = initialCards.length === 1 && extraCards.length === 0;
+      const gridCls = isSingleItemGrid ? 'gallery-grid gallery-grid-single' : 'gallery-grid';
+
       html += `<section class="gallery-year-section" id="year-section-${yKey.replace(/[^0-9]/g, '')}">`;
       html += `<div class="gallery-year-title"><span>${yKey}</span> <span class="gallery-year-count">(${itemsInYear.length} session${itemsInYear.length === 1 ? '' : 's'})</span></div>`;
-      html += `<div class="gallery-grid" id="grid-${yKey.replace(/[^0-9]/g, '')}">`;
+      html += `<div class="${gridCls}" id="grid-${yKey.replace(/[^0-9]/g, '')}">`;
 
       const renderCard = (it, isExtra) => {
         const globalIdx = currentItems.indexOf(it);
@@ -635,10 +638,9 @@ document.addEventListener('click', (e) => {
         const isStacked = photoCount > 1;
 
         const stackCls = isStacked
-          ? (photoCount >= 3 ? ' gallery-card-stacked gallery-card-stacked-multi' : ' gallery-card-stacked')
+          ? (photoCount >= 3 ? ' is-stacked is-stacked-multi' : ' is-stacked')
           : '';
         const extraCls = isExtra ? ' gallery-item-more' : '';
-        const badgeCls = getCategoryBadgeClass(it.category);
 
         const stackPillHtml = isStacked
           ? `<span class="gallery-stack-pill">${stackSvg}<span>${photoCount} Photos</span></span>`
@@ -651,7 +653,6 @@ document.addEventListener('click', (e) => {
         if (coverPhoto) {
           imgHtml = `<div class="gallery-img-frame">
             <img src="${coverPhoto.src}" alt="${it.event} — ${it.date}" loading="lazy">
-            <span class="gallery-badge ${badgeCls}">${it.badge}</span>
             ${stackPillHtml}
             ${stackDotsHtml}
           </div>`;
@@ -665,37 +666,26 @@ document.addEventListener('click', (e) => {
               </svg>
               <span>${it.badge}</span>
             </div>
-            <span class="gallery-badge ${badgeCls}">${it.badge}</span>
           </div>`;
         }
 
-        let peopleHtml = '';
-        if (it.people && it.people.length) {
-          const peopleLabel = isStacked ? 'Pictured (L–R in cover) / Speakers:' : 'With:';
-          peopleHtml = `<div class="gallery-people"><b>${peopleLabel}</b> ${it.people.join(', ')}</div>`;
-        }
-
-        const openLabel = isStacked ? `View ${photoCount} photos &rarr;` : 'View photo &rarr;';
-        const linkText = it.linkLabel || 'Session / Document ↗';
-        const linkHtml = it.link
-          ? `<a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" onclick="event.stopPropagation()">${linkText}</a>`
+        const metaParts = [it.date, it.conference, it.location].filter(Boolean);
+        const shortNames = (it.people && it.people.length)
+          ? it.people.map(p => p.replace(/\s*\([^)]*\)/g, '')).join(', ')
           : '';
+        const openLabel = isStacked ? `View all ${photoCount} photos &rarr;` : 'View photo &rarr;';
 
         return `
-          <article class="gallery-card${stackCls}${extraCls}" data-idx="${globalIdx}" onclick="openLightbox(${globalIdx}, 0)" tabindex="0" role="button" aria-label="${it.event} (${photoCount} photo${photoCount === 1 ? '' : 's'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${globalIdx}, 0);}">
-            <div class="gallery-card-surface">
+          <article class="gallery-card${extraCls}" data-idx="${globalIdx}" onclick="openLightbox(${globalIdx}, 0)" tabindex="0" role="button" aria-label="${it.event} (${photoCount} photo${photoCount === 1 ? '' : 's'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${globalIdx}, 0);}">
+            <div class="gallery-photo-stack${stackCls}">
               ${imgHtml}
-              <div class="gallery-body">
-                <div class="gallery-meta">
-                  <span>${it.date}</span> · <span>${it.location}</span>
-                </div>
-                <h3 class="gallery-event">${it.event}</h3>
-                <p class="gallery-caption">${it.caption}</p>
-                ${peopleHtml}
-                <div class="gallery-card-footer">
-                  <span class="gallery-open-hint">${openLabel}</span>
-                  ${linkHtml}
-                </div>
+            </div>
+            <div class="gallery-caption-strip">
+              <div class="gallery-meta">${metaParts.join(' · ')}</div>
+              <h3 class="gallery-event">${it.event}</h3>
+              <div class="gallery-subline">
+                ${shortNames ? `<span>${shortNames}</span>` : '<span></span>'}
+                <span class="gallery-open-hint">${openLabel}</span>
               </div>
             </div>
           </article>
@@ -806,26 +796,32 @@ document.addEventListener('click', (e) => {
     }
 
     const slideCaption = (activePhoto && activePhoto.caption) ? activePhoto.caption : it.caption;
+    const sessionNotesStr = (it.caption && it.caption !== slideCaption)
+      ? `<p style="font-size:13px;color:var(--ink-muted);line-height:1.55;margin:6px 0 8px 0;"><b>Session Summary:</b> ${it.caption}</p>`
+      : '';
     const peopleStr = it.people && it.people.length
-      ? `<p style="font-size:13px;color:var(--ink-muted);margin:8px 0;"><b>Participants &amp; Collaborators:</b> ${it.people.join(', ')}</p>`
+      ? `<p style="font-size:13px;color:var(--ink-muted);margin:6px 0;"><b>Speakers &amp; Collaborators:</b> ${it.people.join(', ')}</p>`
       : '';
     const linkStr = it.link
-      ? `<p style="margin-top:10px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">${it.linkLabel || 'View Session Details &amp; Publications ↗'}</a></p>`
+      ? `<p style="margin-top:8px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">${it.linkLabel || 'View Session Details &amp; Publications ↗'}</a></p>`
       : '';
     const footerCounter = isAlbum
       ? `Photo ${lightboxPhotoIndex + 1} of ${photos.length} in this session`
       : `Session ${lightboxIndex + 1} of ${currentItems.length}`;
+    const lbTitle = it.conference ? `${it.conference} — ${it.event}` : it.event;
+    const lbDateRoom = it.timeRoom ? `${it.timeRoom} · ${it.location}` : `${it.date} · ${it.location}`;
 
     lbInfo.innerHTML = `
       <div style="font-size:12.5px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">
         <span class="gallery-badge ${getCategoryBadgeClass(it.category)}" style="position:static;display:inline-block;margin-right:8px;">${it.badge}</span>
-        ${it.date} · ${it.location}
+        ${lbDateRoom}
       </div>
-      <h2 style="font-family:var(--font-serif);font-size:21px;color:var(--ink-heading);margin:8px 0 10px 0;line-height:1.3;">${it.event}</h2>
-      <p style="font-size:15px;color:var(--ink-body);line-height:1.6;margin:0 0 8px 0;">${slideCaption}</p>
+      <h2 style="font-family:var(--font-serif);font-size:21px;color:var(--ink-heading);margin:6px 0 8px 0;line-height:1.3;">${lbTitle}</h2>
+      <p style="font-size:14.5px;color:var(--ink-body);line-height:1.55;margin:0 0 6px 0;">${slideCaption}</p>
+      ${sessionNotesStr}
       ${peopleStr}
       ${linkStr}
-      <div style="font-size:12px;color:var(--ink-muted);margin-top:14px;border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:12px;border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <span>${footerCounter}</span>
         ${canNavigate ? '<span>Use &larr; / &rarr; keys or tap arrows to browse</span>' : ''}
       </div>
