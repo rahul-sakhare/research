@@ -676,8 +676,9 @@ document.addEventListener('click', (e) => {
         }
 
         const openLabel = isStacked ? `View ${photoCount} photos &rarr;` : 'View photo &rarr;';
+        const linkText = it.linkLabel || 'Session / Document ↗';
         const linkHtml = it.link
-          ? `<a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" onclick="event.stopPropagation()">Session / Document ↗</a>`
+          ? `<a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" onclick="event.stopPropagation()">${linkText}</a>`
           : '';
 
         return `
@@ -809,7 +810,7 @@ document.addEventListener('click', (e) => {
       ? `<p style="font-size:13px;color:var(--ink-muted);margin:8px 0;"><b>Participants &amp; Collaborators:</b> ${it.people.join(', ')}</p>`
       : '';
     const linkStr = it.link
-      ? `<p style="margin-top:10px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">View Session Details &amp; Publications ↗</a></p>`
+      ? `<p style="margin-top:10px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">${it.linkLabel || 'View Session Details &amp; Publications ↗'}</a></p>`
       : '';
     const footerCounter = isAlbum
       ? `Photo ${lightboxPhotoIndex + 1} of ${photos.length} in this session`

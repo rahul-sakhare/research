@@ -90,7 +90,7 @@ def head(title, desc, body_cls, page_url=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9.5">
+<link rel="stylesheet" href="styles.css?v=9.6">
 <script>
 (function(){{
   var t = localStorage.getItem('theme');
@@ -181,7 +181,7 @@ def foot(right="West Lafayette, IN", scripts=""):
   <span>© 2026 Rahul Suryakant Sakhare, Ph.D., P.E. · Purdue University</span>
   <span>{right}</span>
 </footer>
-{scripts}<script src="script.js?v=9.3"></script>
+{scripts}<script src="script.js?v=9.4"></script>
 </body>
 </html>"""
 
@@ -1545,7 +1545,7 @@ P["gallery.html"] = head(
       <div class="lightbox-info" id="lightbox-info"></div>
     </div>
   </div>
-""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.1"></script>\n')
+""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.2"></script>\n')
 
 
 # =========================================================================
