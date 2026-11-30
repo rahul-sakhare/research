@@ -456,14 +456,14 @@ document.addEventListener('click', (e) => {
   let currentItems = [];
   let lightboxIndex = 0;
 
-  // Timeline year progression: past -> present -> forward
+  // Timeline year progression: All -> most recent -> earlier milestones
   const timelineYears = [
     { key: 'all', label: 'All' },
-    { key: '2022', label: '2022 & Prior' },
-    { key: '2023', label: '2023' },
-    { key: '2024', label: '2024' },
+    { key: '2026', label: '2026' },
     { key: '2025', label: '2025' },
-    { key: '2026', label: '2026' }
+    { key: '2024', label: '2024' },
+    { key: '2023', label: '2023' },
+    { key: '2022', label: '2022 & Prior' }
   ];
 
   const categories = [
@@ -499,7 +499,7 @@ document.addEventListener('click', (e) => {
           <div class="timeline-nodes-row">
             ${nodeBtns}
           </div>
-          <div class="timeline-arrow-indicator" title="Forward in time / Present" aria-hidden="true">
+          <div class="timeline-arrow-indicator" title="Chronicle archive timeline" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="13 6 19 12 13 18"></polyline>
