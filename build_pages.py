@@ -181,7 +181,7 @@ def foot(right="West Lafayette, IN", scripts=""):
   <span>© 2026 Rahul Suryakant Sakhare, Ph.D., P.E. · Purdue University</span>
   <span>{right}</span>
 </footer>
-{scripts}<script src="script.js?v=9.6"></script>
+{scripts}<script src="script.js?v=9.7"></script>
 </body>
 </html>"""
 
@@ -1545,7 +1545,7 @@ P["gallery.html"] = head(
       <div class="lightbox-info" id="lightbox-info"></div>
     </div>
   </div>
-""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.4"></script>\n')
+""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.5"></script>\n')
 
 
 # =========================================================================

@@ -36,7 +36,7 @@ window.GALLERY = [
     event: "Real World Uses of Connected Vehicle Data",
     conference: "112th Purdue Road School",
     location: "West Lafayette, IN",
-    caption: "Electric & Connected Vehicles track session (moderated by George McCue, INDOT) featuring talks on 'Signal Performance in Practice' for quarterly business reviews (Christopher Gartner & Matt Sagstetter) and 'Systemwide Granular Segment Level Traffic Mobility and Safety Performance Metrics Using Connected Vehicle Data' at 0.1-mile resolution (Rahul Sakhare & Taylor Ruble).",
+    caption: "Joint Purdue–INDOT session at the 112th Purdue Road School moderated by George McCue (INDOT).",
     people: [
       "Taylor Ruble (INDOT)",
       "Christopher Gartner (Purdue University)",
@@ -50,11 +50,11 @@ window.GALLERY = [
       },
       {
         src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV2.JPG",
-        caption: "Session overview and discussion with attendees on translating connected vehicle big data into signalized corridor reviews and 0.1-mile systemwide mobility and safety performance metrics."
+        caption: "Session discussion with attendees in Stewart Center Room 214 CD during the 'Real World Uses of Connected Vehicle Data' presentation."
       },
       {
         src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV3.JPG",
-        caption: "Presenters at the podium addressing questions from attendees (left to right: Christopher Gartner, Taylor Ruble, Rahul Sakhare, and Matt Sagstetter; moderated by George McCue, INDOT)."
+        caption: "Presenters addressing audience questions at the podium (left to right: Christopher Gartner, Taylor Ruble, Rahul Sakhare, and Matt Sagstetter; moderated by George McCue, INDOT)."
       }
     ],
     link: "https://docs.lib.purdue.edu/roadschool/2026/",

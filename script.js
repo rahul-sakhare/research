@@ -795,9 +795,9 @@ document.addEventListener('click', (e) => {
       }
     }
 
-    const slideCaption = (activePhoto && activePhoto.caption) ? activePhoto.caption : it.caption;
-    const sessionNotesStr = (it.caption && it.caption !== slideCaption)
-      ? `<p style="font-size:13px;color:var(--ink-muted);line-height:1.55;margin:6px 0 8px 0;"><b>Session Summary:</b> ${it.caption}</p>`
+    const slideCaption = (activePhoto && activePhoto.caption) ? activePhoto.caption : (it.caption || '');
+    const captionHtml = slideCaption
+      ? `<p style="font-size:14.5px;color:var(--ink-body);line-height:1.55;margin:0 0 8px 0;">${slideCaption}</p>`
       : '';
     const peopleStr = it.people && it.people.length
       ? `<p style="font-size:13px;color:var(--ink-muted);margin:6px 0;"><b>Speakers &amp; Collaborators:</b> ${it.people.join(', ')}</p>`
@@ -817,8 +817,7 @@ document.addEventListener('click', (e) => {
         ${lbDateRoom}
       </div>
       <h2 style="font-family:var(--font-serif);font-size:21px;color:var(--ink-heading);margin:6px 0 8px 0;line-height:1.3;">${lbTitle}</h2>
-      <p style="font-size:14.5px;color:var(--ink-body);line-height:1.55;margin:0 0 6px 0;">${slideCaption}</p>
-      ${sessionNotesStr}
+      ${captionHtml}
       ${peopleStr}
       ${linkStr}
       <div style="font-size:12px;color:var(--ink-muted);margin-top:12px;border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
