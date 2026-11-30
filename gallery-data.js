@@ -112,5 +112,45 @@ window.GALLERY = [
     link: "https://doi.org/10.1109/ACCESS.2024.3503368",
     linkLabel: "Related IEEE Access Paper (DOI) ↗",
     highlight: true
+  },
+  {
+    id: "idot-stakeholder-2025",
+    year: 2025,
+    date: "February 18, 2025",
+    timeRoom: "February 18, 2025 · Illinois Department of Transportation",
+    category: "workshop",
+    badge: "Stakeholder Meeting · IDOT",
+    event: "Illinois DOT Stakeholder Meeting",
+    conference: null,
+    location: "Springfield, IL",
+    caption: "Stakeholder meeting with the Illinois Department of Transportation (IDOT) in Springfield, IL on connected vehicle data and commercial truck dash-cam roadway applications.",
+    people: [
+      "Rahul Sakhare (Purdue University)",
+      "Purdue JTRP & IDOT Stakeholders"
+    ],
+    photos: [
+      {
+        src: "assets/img/gallery/2025_02_18_IL_ILDOT_1.jpg",
+        caption: "Roundtable discussion with Illinois DOT (IDOT) stakeholders reviewing nationwide commercial truck dash-camera coverage."
+      },
+      {
+        src: "assets/img/gallery/2025_02_18_IL_ILDOT_2.jpg",
+        caption: "Walking through interstate connected vehicle speed profile heatmaps with Illinois DOT participants."
+      },
+      {
+        src: "assets/img/gallery/2025_02_18_IL_ILDOT_3.jpg",
+        caption: "Presenting research updates alongside technical poster displays during the stakeholder session in Springfield, IL."
+      },
+      {
+        src: "assets/img/gallery/2025_02_18_IL_ILDOT_4.jpg",
+        caption: "Purdue JTRP and stakeholder group photo in the Illinois DOT lobby beside the vintage Illinois Division of Highways truck."
+      },
+      {
+        src: "assets/img/gallery/2025_02_18_IL_ILDOT_5.jpg",
+        caption: "Full-room stakeholder roundtable discussion at the Illinois Department of Transportation headquarters."
+      }
+    ],
+    link: null,
+    highlight: true
   }
 ];
