@@ -80,6 +80,10 @@ The site uses a custom Python-based static site generator:
     - Added an unboxed, minimalist format filter bar below the timeline track.
     - Purged all temporary placeholder images from `assets/img/gallery/` and reset `gallery-data.js` to a clean template schema, ready for Rahul to populate with actual conference and podium session photographs with metadata.
     - Added an authentic archival empty state explaining the chronicle is in preparation.
+11. **Visual Chronicle Stacked Album Cards & 112th Purdue Road School Photos (Nov 2026):**
+    - Optimized and added the 3 March 18, 2026 Purdue Road School presentation photographs (`2026_03_18_Road_School_Presentation_CV*.JPG`) on topic *"Real World Uses of Connected Vehicle Data"* with Taylor Ruble (INDOT), Christopher Gartner (Purdue), Dr. Rahul Sakhare (Purdue), and Matt Sagstetter (INDOT).
+    - Implemented line-stacked album cards (`photos: [...]`) where multi-photo events render one cover photo on top with layered card edges peeking below and expand into a full Lightbox gallery with Prev/Next arrows, touch swipe, keyboard navigation, and thumbnail strip.
+    - Fixed timeline CSS custom properties to match `:root` theme variables (`--bg-page`, `--accent-gold`, `--accent-gold-bg`) and removed internal developer file paths from public empty states.
 
 ---
 

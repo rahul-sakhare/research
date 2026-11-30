@@ -4,10 +4,7 @@ Place conference podium, poster session, invited talk, and field milestone photo
 
 ### Recommended format:
 - Format: `.jpg`, `.jpeg`, `.png`, or `.webp`
-- Resolution: 1200px to 1920px wide
-- Naming convention: `YYYY_event_shortname.jpg` (e.g., `2026_trb_podium.jpg`, `2025_purdue_roadschool.jpg`)
+- Resolution: 1600px to 2048px wide (keep file size ~300–700 KB for fast web loading)
+- Naming convention: `YYYY_MM_DD_Event_ShortName.jpg`
 
-After placing an image here, reference its path in `research/gallery-data.js`:
-```javascript
-image: "assets/img/gallery/2026_trb_podium.jpg"
-```
+After placing images here, add an entry (or `photos: [...]` array for stacked multi-photo event albums) in `research/gallery-data.js`.

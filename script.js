@@ -530,12 +530,33 @@ document.addEventListener('click', (e) => {
     });
   }
 
+  let lightboxPhotoIndex = 0;
+
   function getCategoryBadgeClass(cat) {
     return 'badge-' + (cat || 'podium');
   }
 
+  function getItemPhotos(item) {
+    if (!item) return [];
+    if (Array.isArray(item.photos) && item.photos.length) {
+      return item.photos.map(p => {
+        if (typeof p === 'string') {
+          return { src: p, caption: item.caption || '' };
+        }
+        return {
+          src: p.src,
+          caption: p.caption || item.caption || ''
+        };
+      });
+    }
+    if (item.image) {
+      return [{ src: item.image, caption: item.caption || '' }];
+    }
+    return [];
+  }
+
   function renderGallery() {
-    // If the gallery array has no items yet (e.g. before photos are added)
+    // Public-facing empty state when no entries are published yet
     if (!window.GALLERY || window.GALLERY.length === 0) {
       gRoot.innerHTML = `
         <div class="chronicle-empty-state">
@@ -548,11 +569,8 @@ document.addEventListener('click', (e) => {
           </div>
           <h2 class="empty-state-title">Chronicle Archive in Preparation</h2>
           <p class="empty-state-text">
-            Photographs from conference podium presentations, lectern sessions, poster discussions, invited lectures, and research deployments are currently being cataloged with verified dates, presentation venues, and high-resolution imagery.
+            Photographs from conference podium presentations, lectern sessions, poster discussions, invited lectures, and research deployments are being added to this visual chronicle.
           </p>
-          <div class="empty-state-guide">
-            <strong>Adding Photographs:</strong> Place your images into <code>research/assets/img/gallery/</code> and configure session entries in <code>research/gallery-data.js</code>.
-          </div>
         </div>
       `;
       return;
@@ -569,12 +587,12 @@ document.addEventListener('click', (e) => {
     currentItems = filtered;
 
     if (filtered.length === 0) {
-      const yearLabel = activeYear === 'all' ? 'any year' : (activeYear === '2022' ? '2022 & Prior' : activeYear);
+      const yearLabel = activeYear === 'all' ? 'this selection' : (activeYear === '2022' ? '2022 & Prior' : activeYear);
       gRoot.innerHTML = `
         <div class="chronicle-empty-state">
-          <h2 class="empty-state-title" style="font-size:19px;">No sessions found for this selection</h2>
-          <p class="empty-state-text">No chronicle entries are currently cataloged for ${yearLabel} matching the selected format.</p>
-          <button type="button" class="filter-reset-btn" onclick="document.querySelector('[data-year=\\'all\\']').click();document.querySelector('[data-cat=\\'all\\']').click();">Reset Timeline &amp; Filters</button>
+          <h2 class="empty-state-title" style="font-size:19px;">No sessions published yet for ${yearLabel}</h2>
+          <p class="empty-state-text">Additional photographs from conference presentations and workshops will be added soon.</p>
+          <button type="button" class="filter-reset-btn" onclick="document.querySelector('[data-year=\\'all\\']').click();document.querySelector('[data-cat=\\'all\\']').click();">View All Available Sessions</button>
         </div>
       `;
       return;
@@ -593,6 +611,8 @@ document.addEventListener('click', (e) => {
       return valB - valA;
     });
 
+    const stackSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2"></rect><path d="M3 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+
     let html = '';
     sortedYearKeys.forEach(yKey => {
       const itemsInYear = yearGroups[yKey];
@@ -609,14 +629,31 @@ document.addEventListener('click', (e) => {
 
       const renderCard = (it, isExtra) => {
         const globalIdx = currentItems.indexOf(it);
+        const photos = getItemPhotos(it);
+        const coverPhoto = photos[0];
+        const photoCount = photos.length;
+        const isStacked = photoCount > 1;
+
+        const stackCls = isStacked
+          ? (photoCount >= 3 ? ' gallery-card-stacked gallery-card-stacked-multi' : ' gallery-card-stacked')
+          : '';
         const extraCls = isExtra ? ' gallery-item-more' : '';
         const badgeCls = getCategoryBadgeClass(it.category);
-        
+
+        const stackPillHtml = isStacked
+          ? `<span class="gallery-stack-pill">${stackSvg}<span>${photoCount} Photos</span></span>`
+          : '';
+        const stackDotsHtml = isStacked
+          ? `<div class="gallery-stack-dots" aria-hidden="true">${photos.slice(0, 6).map((_, idx) => `<span class="gallery-stack-dot${idx === 0 ? ' active' : ''}"></span>`).join('')}</div>`
+          : '';
+
         let imgHtml = '';
-        if (it.image) {
+        if (coverPhoto) {
           imgHtml = `<div class="gallery-img-frame">
-            <img src="${it.image}" alt="${it.event} - ${it.date}" loading="lazy">
+            <img src="${coverPhoto.src}" alt="${it.event} — ${it.date}" loading="lazy">
             <span class="gallery-badge ${badgeCls}">${it.badge}</span>
+            ${stackPillHtml}
+            ${stackDotsHtml}
           </div>`;
         } else {
           imgHtml = `<div class="gallery-img-frame gallery-placeholder">
@@ -634,27 +671,33 @@ document.addEventListener('click', (e) => {
 
         let peopleHtml = '';
         if (it.people && it.people.length) {
-          peopleHtml = `<div class="gallery-people"><b>With:</b> ${it.people.join(', ')}</div>`;
+          const peopleLabel = isStacked ? 'Pictured (L–R in cover) / Speakers:' : 'With:';
+          peopleHtml = `<div class="gallery-people"><b>${peopleLabel}</b> ${it.people.join(', ')}</div>`;
         }
 
-        let linkHtml = '';
-        if (it.link) {
-          linkHtml = `<a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" onclick="event.stopPropagation()">Session / Document ↗</a>`;
-        }
+        const openLabel = isStacked ? `View ${photoCount} photos &rarr;` : 'View photo &rarr;';
+        const linkHtml = it.link
+          ? `<a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" onclick="event.stopPropagation()">Session / Document ↗</a>`
+          : '';
 
         return `
-          <div class="gallery-card${extraCls}" data-idx="${globalIdx}" onclick="openLightbox(${globalIdx})">
-            ${imgHtml}
-            <div class="gallery-body">
-              <div class="gallery-meta">
-                <span>${it.date}</span> · <span>${it.location}</span>
+          <article class="gallery-card${stackCls}${extraCls}" data-idx="${globalIdx}" onclick="openLightbox(${globalIdx}, 0)" tabindex="0" role="button" aria-label="${it.event} (${photoCount} photo${photoCount === 1 ? '' : 's'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${globalIdx}, 0);}">
+            <div class="gallery-card-surface">
+              ${imgHtml}
+              <div class="gallery-body">
+                <div class="gallery-meta">
+                  <span>${it.date}</span> · <span>${it.location}</span>
+                </div>
+                <h3 class="gallery-event">${it.event}</h3>
+                <p class="gallery-caption">${it.caption}</p>
+                ${peopleHtml}
+                <div class="gallery-card-footer">
+                  <span class="gallery-open-hint">${openLabel}</span>
+                  ${linkHtml}
+                </div>
               </div>
-              <h3 class="gallery-event">${it.event}</h3>
-              <p class="gallery-caption">${it.caption}</p>
-              ${peopleHtml}
-              ${linkHtml}
             </div>
-          </div>
+          </article>
         `;
       };
 
@@ -706,42 +749,100 @@ document.addEventListener('click', (e) => {
     }
   };
 
-  // Lightbox Modal Setup
+  // Lightbox Modal Setup (Supports stacked multi-photo albums per event)
   const lightbox = document.getElementById('gallery-lightbox');
+  const lbImgWrap = document.getElementById('lightbox-img-wrap');
   const lbImg = document.getElementById('lightbox-img');
   const lbInfo = document.getElementById('lightbox-info');
+  const lbThumbs = document.getElementById('lightbox-thumbs');
+  const lbCounter = document.getElementById('lightbox-counter');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
 
-  window.openLightbox = function(idx) {
-    if (!currentItems || idx < 0 || idx >= currentItems.length) return;
-    lightboxIndex = idx;
+  function renderLightboxSlide() {
+    if (!currentItems || lightboxIndex < 0 || lightboxIndex >= currentItems.length) return;
     const it = currentItems[lightboxIndex];
+    const photos = getItemPhotos(it);
+    if (lightboxPhotoIndex < 0 || lightboxPhotoIndex >= photos.length) {
+      lightboxPhotoIndex = 0;
+    }
+    const activePhoto = photos[lightboxPhotoIndex];
+    const isAlbum = photos.length > 1;
+    const canNavigate = isAlbum || currentItems.length > 1;
 
-    if (it.image) {
-      lbImg.src = it.image;
+    if (activePhoto && activePhoto.src) {
+      lbImg.src = activePhoto.src;
+      lbImg.alt = `${it.event} — photo ${lightboxPhotoIndex + 1} of ${photos.length}`;
       lbImg.style.display = 'block';
     } else {
       lbImg.style.display = 'none';
     }
 
-    let peopleStr = it.people && it.people.length ? `<p style="font-size:13px;color:var(--ink-muted);margin:8px 0;"><b>Attendees &amp; Collaborators:</b> ${it.people.join(', ')}</p>` : '';
-    let linkStr = it.link ? `<p style="margin-top:12px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">View Session Details &amp; Publications ↗</a></p>` : '';
+    if (lbCounter) {
+      if (isAlbum) {
+        lbCounter.textContent = `Photo ${lightboxPhotoIndex + 1} of ${photos.length}`;
+        lbCounter.style.display = 'inline-block';
+      } else {
+        lbCounter.style.display = 'none';
+      }
+    }
+
+    if (lbPrev) lbPrev.classList.toggle('hidden', !canNavigate);
+    if (lbNext) lbNext.classList.toggle('hidden', !canNavigate);
+
+    if (lbThumbs) {
+      if (isAlbum) {
+        lbThumbs.innerHTML = photos.map((p, idx) => `
+          <button type="button" class="lightbox-thumb-btn${idx === lightboxPhotoIndex ? ' active' : ''}" onclick="selectLightboxPhoto(${idx})" aria-label="View photo ${idx + 1} of ${photos.length}">
+            <img src="${p.src}" alt="Thumbnail ${idx + 1}">
+          </button>
+        `).join('');
+        lbThumbs.classList.remove('hidden');
+      } else {
+        lbThumbs.innerHTML = '';
+        lbThumbs.classList.add('hidden');
+      }
+    }
+
+    const slideCaption = (activePhoto && activePhoto.caption) ? activePhoto.caption : it.caption;
+    const peopleStr = it.people && it.people.length
+      ? `<p style="font-size:13px;color:var(--ink-muted);margin:8px 0;"><b>Participants &amp; Collaborators:</b> ${it.people.join(', ')}</p>`
+      : '';
+    const linkStr = it.link
+      ? `<p style="margin-top:10px;"><a href="${it.link}" target="_blank" rel="noopener" class="gallery-link" style="font-size:13px;">View Session Details &amp; Publications ↗</a></p>`
+      : '';
+    const footerCounter = isAlbum
+      ? `Photo ${lightboxPhotoIndex + 1} of ${photos.length} in this session`
+      : `Session ${lightboxIndex + 1} of ${currentItems.length}`;
 
     lbInfo.innerHTML = `
       <div style="font-size:12.5px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">
         <span class="gallery-badge ${getCategoryBadgeClass(it.category)}" style="position:static;display:inline-block;margin-right:8px;">${it.badge}</span>
         ${it.date} · ${it.location}
       </div>
-      <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--ink-heading);margin:8px 0 12px 0;line-height:1.3;">${it.event}</h2>
-      <p style="font-size:15px;color:var(--ink-body);line-height:1.6;margin:0 0 8px 0;">${it.caption}</p>
+      <h2 style="font-family:var(--font-serif);font-size:21px;color:var(--ink-heading);margin:8px 0 10px 0;line-height:1.3;">${it.event}</h2>
+      <p style="font-size:15px;color:var(--ink-body);line-height:1.6;margin:0 0 8px 0;">${slideCaption}</p>
       ${peopleStr}
       ${linkStr}
-      <div style="font-size:12px;color:var(--ink-muted);margin-top:16px;border-top:1px solid var(--border);padding-top:10px;">
-        Photo ${lightboxIndex + 1} of ${currentItems.length}
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:14px;border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>${footerCounter}</span>
+        ${canNavigate ? '<span>Use &larr; / &rarr; keys or tap arrows to browse</span>' : ''}
       </div>
     `;
+  }
 
+  window.openLightbox = function(idx, photoIdx) {
+    if (!currentItems || idx < 0 || idx >= currentItems.length) return;
+    lightboxIndex = idx;
+    lightboxPhotoIndex = typeof photoIdx === 'number' ? photoIdx : 0;
+    renderLightboxSlide();
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+  };
+
+  window.selectLightboxPhoto = function(photoIdx) {
+    lightboxPhotoIndex = photoIdx;
+    renderLightboxSlide();
   };
 
   window.closeLightbox = function() {
@@ -752,23 +853,57 @@ document.addEventListener('click', (e) => {
   };
 
   window.nextLightbox = function() {
+    const it = currentItems[lightboxIndex];
+    const photos = getItemPhotos(it);
+    if (photos.length > 1) {
+      lightboxPhotoIndex = (lightboxPhotoIndex + 1) % photos.length;
+      renderLightboxSlide();
+      return;
+    }
     if (currentItems.length <= 1) return;
     lightboxIndex = (lightboxIndex + 1) % currentItems.length;
-    openLightbox(lightboxIndex);
+    lightboxPhotoIndex = 0;
+    renderLightboxSlide();
   };
 
   window.prevLightbox = function() {
+    const it = currentItems[lightboxIndex];
+    const photos = getItemPhotos(it);
+    if (photos.length > 1) {
+      lightboxPhotoIndex = (lightboxPhotoIndex - 1 + photos.length) % photos.length;
+      renderLightboxSlide();
+      return;
+    }
     if (currentItems.length <= 1) return;
     lightboxIndex = (lightboxIndex - 1 + currentItems.length) % currentItems.length;
-    openLightbox(lightboxIndex);
+    lightboxPhotoIndex = 0;
+    renderLightboxSlide();
   };
 
   if (lightbox) {
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-box')) {
+      if (e.target === lightbox) {
         closeLightbox();
       }
     });
+
+    if (lbImgWrap) {
+      let touchStartX = null;
+      lbImgWrap.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches.length) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+      lbImgWrap.addEventListener('touchend', (e) => {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) nextLightbox();
+          else prevLightbox();
+        }
+      }, { passive: true });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
@@ -780,5 +915,14 @@ document.addEventListener('click', (e) => {
 
   // Initial render
   renderGallery();
+
+  // Optional deep-link opening via URL hash (e.g., gallery.html#road-school-2026-cv-uses)
+  if (window.location.hash) {
+    const slug = window.location.hash.slice(1);
+    const matchIdx = currentItems.findIndex(it => it.id === slug);
+    if (matchIdx >= 0) {
+      openLightbox(matchIdx, 0);
+    }
+  }
 })();
 

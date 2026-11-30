@@ -90,7 +90,7 @@ def head(title, desc, body_cls, page_url=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9.4">
+<link rel="stylesheet" href="styles.css?v=9.5">
 <script>
 (function(){{
   var t = localStorage.getItem('theme');
@@ -181,7 +181,7 @@ def foot(right="West Lafayette, IN", scripts=""):
   <span>© 2026 Rahul Suryakant Sakhare, Ph.D., P.E. · Purdue University</span>
   <span>{right}</span>
 </footer>
-{scripts}<script src="script.js?v=9.2"></script>
+{scripts}<script src="script.js?v=9.3"></script>
 </body>
 </html>"""
 
@@ -1533,17 +1533,19 @@ P["gallery.html"] = head(
 
   <!-- Lightbox Modal -->
   <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close Lightbox">&times;</button>
-    <button class="lightbox-nav lightbox-prev" onclick="prevLightbox()" aria-label="Previous Photo">&#10094;</button>
-    <button class="lightbox-nav lightbox-next" onclick="nextLightbox()" aria-label="Next Photo">&#10095;</button>
     <div class="lightbox-box">
-      <div class="lightbox-img-wrap">
+      <div class="lightbox-img-wrap" id="lightbox-img-wrap">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close Lightbox" type="button">&times;</button>
+        <span class="lightbox-counter-pill" id="lightbox-counter" style="display:none;"></span>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" onclick="prevLightbox()" aria-label="Previous Photo" type="button">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" onclick="nextLightbox()" aria-label="Next Photo" type="button">&#10095;</button>
         <img id="lightbox-img" src="" alt="Presentation photo preview">
       </div>
+      <div class="lightbox-thumbs hidden" id="lightbox-thumbs" aria-label="Session photo thumbnails"></div>
       <div class="lightbox-info" id="lightbox-info"></div>
     </div>
   </div>
-""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.0"></script>\n')
+""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.1"></script>\n')
 
 
 # =========================================================================

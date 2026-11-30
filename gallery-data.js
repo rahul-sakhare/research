@@ -1,48 +1,58 @@
 // ==========================================================================
 // VISUAL CHRONICLE DATA STORE — Rahul Sakhare, Ph.D., P.E.
 // ==========================================================================
-// This file stores the photographic and documentary record of conference
-// podium sessions, invited lectures, poster presentations, technical workshops,
-// milestones, and field deployments.
+// Each object in window.GALLERY represents an event, presentation, workshop,
+// or milestone. When an event has multiple photographs, define them inside
+// `photos: [...]` so the event renders as a line-stacked album card that
+// expands into a swipeable lightbox gallery.
 //
-// HOW TO ADD PHOTOS:
-// 1. Copy your photo to: research/assets/img/gallery/ (e.g. 2026_trb_podium.jpg)
-// 2. Add an entry object below inside the window.GALLERY array.
-// 3. Run push_updates.bat to publish to the research website.
-//
-// ENTRY SCHEMA REFERENCE:
-// {
-//   id: "trb-2026-podium",            // Unique slug string for anchor linking
-//   year: 2026,                       // Numeric year (2026, 2025, 2024, 2023, 2022)
-//   date: "January 2026",             // Display date string (e.g., "January 2026")
-//   category: "podium",               // Category: "podium" | "poster" | "workshop" | "awards" | "field"
-//   badge: "Podium Session",          // Badge label shown on the photo
-//   event: "TRB 105th Annual Meeting",// Event, conference, or workshop name
-//   location: "Washington, D.C.",      // City, State or Venue
-//   caption: "Presenting on...",      // Description of the talk, session, or milestone
-//   people: ["Dr. Darcy Bullock", ...],// List of co-authors / attendees (optional, pass [] if none)
-//   image: "assets/img/gallery/...",  // Relative path to image file (leave null if no photo)
-//   link: "https://...",              // Program or publication link (optional, leave null if none)
-//   highlight: true                   // true = Top 4-5 curated highlights; false = revealed via "+ Discover More"
-// }
+// Supported per-entry fields:
+//   id        : Unique slug string
+//   year      : Numeric year (e.g., 2026, 2025, ...)
+//   date      : Display date string (e.g., "March 18, 2026")
+//   category  : "podium" | "poster" | "workshop" | "awards" | "field"
+//   badge     : Short label badge shown on card (e.g., "Podium Presentation")
+//   event     : Event or presentation title
+//   location  : City, State or Venue
+//   caption   : Summary description for the event card
+//   people    : Optional array of people / co-presenters
+//   photos    : Array of { src, caption? } objects (or path strings) for a stacked album
+//   image     : Single photo path (supported fallback when `photos` is omitted)
+//   link      : Optional program/paper URL (null if none)
+//   highlight : true = shown in key highlights; false = revealed under "+ Discover More"
 // ==========================================================================
 
 window.GALLERY = [
-  /*
-  // TEMPLATE EXAMPLE (Uncomment and duplicate as you add actual photos):
   {
-    id: "trb-2026-podium",
+    id: "road-school-2026-cv-uses",
     year: 2026,
-    date: "January 2026",
+    date: "March 18, 2026",
     category: "podium",
-    badge: "Podium Session",
-    event: "TRB 105th Annual Meeting",
-    location: "Washington, D.C.",
-    caption: "Presenting on connected vehicle work zone safety analytics.",
-    people: ["Dr. Darcy Bullock", "Dr. Jairaj Desai"],
-    image: "assets/img/gallery/2026_trb_podium.jpg",
-    link: "https://annualmeeting.mytrb.org/",
+    badge: "Podium Presentation",
+    event: "112th Purdue Road School: Real World Uses of Connected Vehicle Data",
+    location: "West Lafayette, IN",
+    caption: "Road School presentation sharing practical transportation operations applications of connected vehicle data with INDOT and Purdue colleagues.",
+    people: [
+      "Taylor Ruble (INDOT)",
+      "Christopher Gartner (Purdue)",
+      "Dr. Rahul Sakhare (Purdue)",
+      "Matt Sagstetter (INDOT)"
+    ],
+    photos: [
+      {
+        src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV.JPG",
+        caption: "Left to right: Taylor Ruble (INDOT), Christopher Gartner (Purdue), Dr. Rahul Sakhare (Purdue), and Matt Sagstetter (INDOT) during the Road School presentation on 'Real World Uses of Connected Vehicle Data.'"
+      },
+      {
+        src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV2.JPG",
+        caption: "Session overview and discussion with attendees during the Road School presentation on real-world connected vehicle data applications."
+      },
+      {
+        src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV3.JPG",
+        caption: "Speakers at the podium addressing questions from the audience (left to right: Christopher Gartner, Taylor Ruble, Dr. Rahul Sakhare, and Matt Sagstetter)."
+      }
+    ],
+    link: null,
     highlight: true
   }
-  */
 ];
