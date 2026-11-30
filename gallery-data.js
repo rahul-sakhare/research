@@ -93,5 +93,24 @@ window.GALLERY = [
     link: "https://doi.org/10.1007/s11116-026-10736-8",
     linkLabel: "Related Research Paper (DOI) ↗",
     highlight: true
+  },
+  {
+    id: "jtrp-poster-2025",
+    year: 2025,
+    date: "February 19, 2025",
+    timeRoom: "February 19, 2025 · Indiana Government Center South",
+    category: "poster",
+    badge: "Poster Session · JTRP",
+    event: "JTRP Annual Poster Session 2025",
+    conference: "Indiana Government Center South",
+    location: "Indianapolis, IN",
+    caption: "Presenting research at the JTRP Annual Poster Session 2025 on assessing the interstate coverage of commercial trucks capable of providing roadway imagery via on-vehicle dash cameras.",
+    people: [
+      "Rahul Sakhare (Purdue University)"
+    ],
+    image: "assets/img/gallery/2025_02_19_JTRP_Poster_Session.JPG",
+    link: "https://doi.org/10.1109/ACCESS.2024.3503368",
+    linkLabel: "Related IEEE Access Paper (DOI) ↗",
+    highlight: true
   }
 ];
