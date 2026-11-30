@@ -1545,7 +1545,7 @@ P["gallery.html"] = head(
       <div class="lightbox-info" id="lightbox-info"></div>
     </div>
   </div>
-""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.5"></script>\n')
+""" + foot("Event & speaking inquiries: rsakhare@purdue.edu", '<script src="gallery-data.js?v=1.6"></script>\n')
 
 
 # =========================================================================

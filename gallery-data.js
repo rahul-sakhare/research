@@ -16,7 +16,7 @@
 //   event       : Concise talk or session title shown below the photo
 //   conference  : Optional conference / venue context shown alongside date
 //   location    : City, State
-//   caption     : Full session summary displayed inside the Lightbox
+//   caption     : Fallback summary when per-photo captions are omitted
 //   people      : Short collaborator list (also shown compactly on front)
 //   photos      : Array of { src, caption? } objects (or path strings)
 //   image       : Single photo path (fallback when `photos` is omitted)
@@ -59,6 +59,39 @@ window.GALLERY = [
     ],
     link: "https://docs.lib.purdue.edu/roadschool/2026/",
     linkLabel: "Purdue e-Pubs Archive ↗",
+    highlight: true
+  },
+  {
+    id: "jtrp-poster-2026",
+    year: 2026,
+    date: "March 4, 2026",
+    timeRoom: "March 4, 2026 · Poster C-7 · Indiana Government Center South",
+    category: "poster",
+    badge: "Poster Session · JTRP",
+    event: "JTRP Annual Poster Session 2026",
+    conference: "Indiana Government Center South",
+    location: "Indianapolis, IN",
+    caption: "Presenting Poster C-7 on deriving systemwide granular segment-level traffic mobility performance metrics using connected vehicle data.",
+    people: [
+      "Roland Fegan (Deputy Commissioner of Construction, INDOT)",
+      "Rahul Sakhare (Purdue University)"
+    ],
+    photos: [
+      {
+        src: "assets/img/gallery/2026_03_05_JTRP_Poster_Session_1.JPG",
+        caption: "Poster C-7 discussion with Roland Fegan (Deputy Commissioner of Construction, INDOT) on deriving systemwide granular segment-level traffic mobility performance metrics using connected vehicle data."
+      },
+      {
+        src: "assets/img/gallery/2026_03_05_JTRP_Poster_Session_2.JPG",
+        caption: "Presenting the statewide connected vehicle mobility framework and corridor case studies at Poster C-7 during the JTRP Annual Poster Session 2026."
+      },
+      {
+        src: "assets/img/gallery/2026_03_05_JTRP_Poster_Session_3.JPG",
+        caption: "Sharing interactive data views on a tablet and discussing research findings with attendees at the Indiana Government Center South."
+      }
+    ],
+    link: "https://doi.org/10.1007/s11116-026-10736-8",
+    linkLabel: "Related Research Paper (DOI) ↗",
     highlight: true
   }
 ];
