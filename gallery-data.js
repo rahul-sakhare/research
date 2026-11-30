@@ -36,13 +36,13 @@ window.GALLERY = [
     people: [
       "Taylor Ruble (INDOT)",
       "Christopher Gartner (Purdue University)",
-      "Dr. Rahul Sakhare (Purdue University)",
+      "Rahul Sakhare (Purdue University)",
       "Matt Sagstetter (INDOT)"
     ],
     photos: [
       {
         src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV.JPG",
-        caption: "Left to right: Taylor Ruble (INDOT), Christopher Gartner (Purdue University), Dr. Rahul Sakhare (Purdue University), and Matt Sagstetter (INDOT) during Session 131 ('Real World Uses of Connected Vehicle Data') in Stewart Center Room 214 CD."
+        caption: "Left to right: Taylor Ruble (INDOT), Christopher Gartner (Purdue University), Rahul Sakhare (Purdue University), and Matt Sagstetter (INDOT) during Session 131 ('Real World Uses of Connected Vehicle Data') in Stewart Center Room 214 CD."
       },
       {
         src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV2.JPG",
@@ -50,7 +50,7 @@ window.GALLERY = [
       },
       {
         src: "assets/img/gallery/2026_03_18_Road_School_Presentation_CV3.JPG",
-        caption: "Presenters at the podium addressing questions from attendees (left to right: Christopher Gartner, Taylor Ruble, Dr. Rahul Sakhare, and Matt Sagstetter; moderated by George McCue, INDOT)."
+        caption: "Presenters at the podium addressing questions from attendees (left to right: Christopher Gartner, Taylor Ruble, Rahul Sakhare, and Matt Sagstetter; moderated by George McCue, INDOT)."
       }
     ],
     link: "https://docs.lib.purdue.edu/roadschool/2026/",
