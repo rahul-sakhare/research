@@ -343,8 +343,10 @@ if (mroot && window.MEDIA){
     const inner = `<span class="outlet">${m.outlet}</span>
       <span class="title">${m.title}${m.note?`<span class="note">${m.note}</span>`:''}</span>
       <span class="date">${m.date}</span>`;
-    const isUsdot = (m.outlet === 'U.S. DOT ITS JPO') || (m.url && m.url.includes('its.dot.gov'));
-    const cls = ['mi', m.url ? 'has-link' : 'no-link', isUsdot ? 'usdot-feature' : ''].filter(Boolean).join(' ');
+    const isAgencyHighlight = (m.outlet === 'U.S. DOT ITS JPO') ||
+      (m.outlet === 'National Work Zone Safety Information Clearinghouse') ||
+      (m.url && (m.url.includes('its.dot.gov') || m.url.includes('workzonesafety.org')));
+    const cls = ['mi', m.url ? 'has-link' : 'no-link', isAgencyHighlight ? 'usdot-feature' : ''].filter(Boolean).join(' ');
     return m.url
       ? `<a class="${cls}" data-kind="${m.kind}" href="${m.url}" target="_blank" rel="noopener" title="Open article in new tab">${inner}</a>`
       : `<div class="${cls}" data-kind="${m.kind}">${inner}</div>`;
