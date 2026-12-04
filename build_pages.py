@@ -1506,7 +1506,7 @@ P["news.html"] = head(
     <div class="filters" id="media-filters"></div>
     <div id="media-root"></div>
   </section>
-""" + foot("Media inquiries: rsakhare@purdue.edu", '<script src="media-data.js?v=8.9"></script>\n')
+""" + foot("Media inquiries: rsakhare@purdue.edu", '<script src="media-data.js?v=9.0"></script>\n')
 
 
 # =========================================================================
